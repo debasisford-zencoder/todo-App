@@ -1,0 +1,309 @@
+/* ─── App Layout ─────────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 32px 40px 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.header p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Task Form ───────────────────────────────────────────── */
+.form-wrapper {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding: 0 40px;
+  width: 100%;
+}
+
+.task-form {
+  display: flex;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.task-form input {
+  flex: 1;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #f8f9fa;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.task-form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12);
+  background: #ffffff;
+}
+
+.task-form input::placeholder {
+  color: #adb5bd;
+}
+
+.task-form button {
+  padding: 10px 22px;
+  background: #007bff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.task-form button:hover:not(:disabled) {
+  background: #0069d9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+}
+
+.task-form button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.task-form button:disabled {
+  background: #adb5bd;
+  cursor: not-allowed;
+}
+
+/* ─── Kanban Board ────────────────────────────────────────── */
+.board {
+  max-width: 1200px;
+  margin: 28px auto 40px;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+/* ─── Column ──────────────────────────────────────────────── */
+.column {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.column-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.column--not_started .column-title { color: #6c757d; }
+.column--in_progress .column-title { color: #007bff; }
+.column--done .column-title { color: #28a745; }
+
+.column--not_started { border-top: 4px solid #6c757d; }
+.column--in_progress { border-top: 4px solid #007bff; }
+.column--done { border-top: 4px solid #28a745; }
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.column--not_started .count-badge { background: #6c757d; }
+.column--in_progress .count-badge { background: #007bff; }
+.column--done .count-badge { background: #28a745; }
+
+.column-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 80px;
+}
+
+.column-empty {
+  text-align: center;
+  color: #ced4da;
+  font-size: 0.85rem;
+  padding: 24px 0;
+  font-style: italic;
+}
+
+/* ─── Task Card ───────────────────────────────────────────── */
+.task-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.task-card--not_started { border-left-color: #6c757d; }
+.task-card--in_progress { border-left-color: #007bff; }
+.task-card--done { border-left-color: #28a745; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.task-card--done .card-title {
+  text-decoration: line-through;
+  color: #adb5bd;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ced4da;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: #dc3545;
+  background: #fff0f0;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-select {
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #f8f9fa;
+  color: #495057;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.status-select:hover {
+  border-color: #adb5bd;
+}
+
+.status-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.card-date {
+  font-size: 0.73rem;
+  color: #adb5bd;
+  white-space: nowrap;
+}
+
+/* ─── Feedback States ─────────────────────────────────────── */
+.status-message {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 0 40px;
+  font-size: 0.9rem;
+}
+
+.status-message.error {
+  color: #dc3545;
+  background: #fff5f5;
+  border: 1px solid #f5c2c7;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.status-message.loading {
+  color: #6c757d;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  .form-wrapper {
+    padding: 0 20px;
+  }
+
+  .header {
+    padding: 24px 20px;
+  }
+}
